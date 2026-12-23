@@ -82,7 +82,7 @@ def main() -> int:
             zip_write(archive, f"symbols/spice/{filename}", data)
         for filename in ("README.md", "MODEL_SOURCES.md", "LICENSE"):
             zip_write(archive, f"resources/{filename}", read_text_lf(ROOT / filename).encode())
-        for filename in ("SYMBOL_CONVENTIONS.md", "BJT_ARRAYS.md", "TIMERS.md", "PCM_PACKAGING.md"):
+        for filename in ("COMPONENTS.md", "SYMBOL_CONVENTIONS.md", "BJT_ARRAYS.md", "TIMERS.md", "PCM_PACKAGING.md"):
             zip_write(archive, f"resources/docs/{filename}", read_text_lf(ROOT / 'docs' / filename).encode())
 
     with zipfile.ZipFile(output) as archive:

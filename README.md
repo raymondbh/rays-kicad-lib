@@ -5,41 +5,8 @@ education. Every symbol distributed in the PCM package has a corresponding
 ngspice model, an explicit pin mapping, and a suitable footprint where
 applicable.
 
-## Library contents
-
-The package contains a curated collection of symbols for schematic capture and
-SPICE-based teaching exercises. Only symbols with working bundled ngspice
-models are distributed. Each included symbol has an explicit simulation pin
-mapping and a suitable footprint where applicable.
-
-The THT FET libraries include `2N3819`, `J111`, `J112`, `J113`, and `2N7000`
-with TO-92 footprints. Their generic educational models support biasing and
-switching exercises. Symbols follow the documented onsemi pin assignments;
-check the pinout before substituting another manufacturer's device, especially
-the `2N3819`. Model assumptions and pin assignments are documented in the
-model-source notes.
-
-The SMD BJT library includes MMBT3904/MMBT3906, matched and complementary
-pairs, and the MMPQ6700 quad. Multi-transistor packages use separate units with
-one shared footprint and SPICE model. See [SMD BJT usage and pinouts](docs/BJT_ARRAYS.md)
-for the full list, selected manufacturers and gain reference conditions.
-
-The THT timer library includes the bipolar TI NE555P in PDIP-8, with a bundled
-ngspice timing model. See [NE555 setup and model scope](docs/TIMERS.md) for
-astable and monostable usage, startup conditions and regression checks.
-
-See [MODEL_SOURCES.md](MODEL_SOURCES.md) for model provenance and calibration
-notes.
-
-Follow [the symbol conventions](docs/SYMBOL_CONVENTIONS.md) when writing
-descriptions, search keywords, and data-sheet references.
-
-The FET regression test checks DC data-sheet envelopes, JFET cutoff voltages,
-the MOSFET body diode, and transient switching. Run it from the repository root:
-
-```text
-ngspice -b -o ngspice.log tests/smoke/fets.cir
-```
+[Browse the complete component catalog](docs/COMPONENTS.md) for symbol names,
+electrical characteristics, packages, and simulation notes.
 
 ## Install with the PCM repository (recommended)
 
@@ -87,8 +54,13 @@ The source symbols use paths such as:
 ${KICAD_RAYSLIB}/spice/Diodes.lib
 ```
 
-PCM package validation, build, indexing, and release instructions are kept in
-[docs/PCM_PACKAGING.md](docs/PCM_PACKAGING.md).
+## Library documentation
+
+- [Model sources](MODEL_SOURCES.md) covers provenance, calibration, and limitations.
+- [Symbol conventions](docs/SYMBOL_CONVENTIONS.md) explains how to write descriptions,
+  keywords, and data-sheet references.
+- [PCM packaging and release](docs/PCM_PACKAGING.md) covers validation, simulation
+  tests, package builds, and releases.
 
 ## License
 

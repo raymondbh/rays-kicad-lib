@@ -1,0 +1,178 @@
+# Component catalog
+
+The library contains 65 symbols across nine KiCad libraries. Search for a symbol
+by its exact name in KiCad. THT means through-hole mounting and SMD means
+surface mounting.
+
+| Component family | Symbols |
+|---|---:|
+| [Through-hole bipolar transistors](#through-hole-bipolar-transistors) | 8 |
+| [Surface-mount bipolar transistors](#surface-mount-bipolar-transistors) | 22 |
+| [Diodes and LEDs](#diodes-and-leds) | 25 |
+| [Field-effect transistors](#field-effect-transistors) | 5 |
+| [Operational amplifiers](#operational-amplifiers) | 3 |
+| [Potentiometer](#potentiometer) | 1 |
+| [Timer](#timer) | 1 |
+
+The tables summarize the physical parts using the KiCad symbol descriptions.
+Each symbol includes an ngspice model. See [model sources](../MODEL_SOURCES.md)
+for the operating points and behavior each model approximates.
+
+## Through-hole bipolar transistors
+
+`rayslib-bjt-tht` includes general-purpose and medium-power devices. The TO-92
+footprints use spread leads. The BD139 and BD140 mount vertically, while the
+BD175 and BD176 mount horizontally with the tab down.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `2N3904` | NPN General Purpose 40 V 200 mA hFE 100–300 | TO-92 |
+| `2N3906` | PNP General Purpose 40 V 200 mA hFE 100–300 | TO-92 |
+| `2N5551` | NPN General Purpose 160 V 600 mA hFE 80–250 | TO-92 |
+| `2N5401` | PNP General Purpose 150 V 600 mA hFE 60–240 | TO-92 |
+| `BD139` | NPN Medium Power 80 V 1.5 A hFE 40–250 | TO-126 |
+| `BD140` | PNP Medium Power 80 V 1.5 A hFE 40–250 | TO-126 |
+| `BD175` | NPN Medium Power 45 V 3 A hFE 40–250 | TO-126 |
+| `BD176` | PNP Medium Power 45 V 3 A hFE 40–250 | TO-126 |
+
+## Surface-mount bipolar transistors
+
+`rayslib-bjt-smd` includes single transistors, pairs, and a quad. The hFE ranges
+describe DC current gain under the manufacturer's test conditions. See
+[SMD BJT usage and pinouts](BJT_ARRAYS.md) for those conditions and the pin
+assignments of each package.
+
+### Single transistors
+
+The A, B, and C suffixes distinguish gain groups within the BC847 and BC857
+families.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `BC847A` | NPN General Purpose 45 V 100 mA hFE 110–220 | SOT-23 |
+| `BC847B` | NPN General Purpose 45 V 100 mA hFE 200–450 | SOT-23 |
+| `BC847C` | NPN General Purpose 45 V 100 mA hFE 420–800 | SOT-23 |
+| `BC857A` | PNP General Purpose 45 V 100 mA hFE 125–250 | SOT-23 |
+| `BC857B` | PNP General Purpose 45 V 100 mA hFE 220–475 | SOT-23 |
+| `BC857C` | PNP General Purpose 45 V 100 mA hFE 420–800 | SOT-23 |
+| `MMBT3904` | NPN General Purpose 40 V 200 mA hFE 100–300 | SOT-23 |
+| `MMBT3906` | PNP General Purpose 40 V 200 mA hFE 100–300 | SOT-23 |
+
+### Pairs and quad
+
+Place units A and B (also C and D for the MMPQ6700) with the same reference
+to share one footprint, BOM entry, and SPICE instance. Matched pairs carry a
+manufacturer matching specification. The models use independent nominal
+transistors and omit thermal coupling and production mismatch.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `BCM847DS` | NPN/NPN Matched Pair 45 V 100 mA hFE 200–450 | SOT457 |
+| `BCM857DS` | PNP/PNP Matched Pair 45 V 100 mA hFE 200–450 | SOT457 |
+| `DMMT3904W` | NPN/NPN Matched Pair 40 V 200 mA hFE 100–300 | SOT363 |
+| `DMMT3906W` | PNP/PNP Matched Pair 40 V 200 mA hFE 100–300 | SOT363 |
+| `DMMT5551` | NPN/NPN Matched Pair 160 V 200 mA hFE 80–250 | SOT26 |
+| `DMMT5401` | PNP/PNP Matched Pair 150 V 200 mA hFE 60–240 | SOT26 |
+| `MMDT3904` | NPN/NPN Dual General Purpose 40 V 200 mA hFE 100–300 | SOT363 |
+| `MMDT3906` | PNP/PNP Dual General Purpose 40 V 200 mA hFE 100–300 | SOT363 |
+| `MMDT5551` | NPN/NPN Dual General Purpose 160 V 200 mA hFE 80–250 | SOT363 |
+| `MMDT5401` | PNP/PNP Dual General Purpose 150 V 200 mA hFE 60–240 | SOT363 |
+| `BC817DPN` | NPN/PNP Complementary 45 V 500 mA hFE 160–400 | SOT457 |
+| `BC847BPN` | NPN/PNP Complementary 45 V 100 mA hFE 200–450 | SOT363 |
+| `MMDT5501` | NPN/PNP Complementary 160 V 600 mA hFE 120–270 | SOT363 |
+| `MMPQ6700` | 2 NPN + 2 PNP Complementary 40 V 200 mA hFE 70 min | SOIC-16 |
+
+## Diodes and LEDs
+
+`rayslib-diode-tht` contains the through-hole devices. The surface-mount PDZ12B
+is in `rayslib-diode-smd`.
+
+### Switching diode and rectifiers
+
+The 1N4148 is intended for fast signal switching. The 1N400x and Schottky
+1N581x families offer a choice of reverse-voltage ratings at 1 A.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `1N4148` | Fast Switching 100 V 150 mA | DO-35 |
+| `1N4001` | Rectifier 50 V 1 A | DO-41 |
+| `1N4002` | Rectifier 100 V 1 A | DO-41 |
+| `1N4003` | Rectifier 200 V 1 A | DO-41 |
+| `1N4004` | Rectifier 400 V 1 A | DO-41 |
+| `1N4005` | Rectifier 600 V 1 A | DO-41 |
+| `1N4006` | Rectifier 800 V 1 A | DO-41 |
+| `1N4007` | Rectifier 1000 V 1 A | DO-41 |
+| `1N5817` | Schottky Rectifier 20 V 1 A | DO-41 |
+| `1N5818` | Schottky Rectifier 30 V 1 A | DO-41 |
+| `1N5819` | Schottky Rectifier 40 V 1 A | DO-41 |
+
+### Zener diodes
+
+Each row gives the nominal breakdown voltage at the specified test current
+and the device power rating.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `BZX55C2V7` | Zener 2.7 V at 5 mA 500 mW | DO-35 |
+| `BZX55C3V6` | Zener 3.6 V at 5 mA 500 mW | DO-35 |
+| `BZX55C5V1` | Zener 5.1 V at 5 mA 500 mW | DO-35 |
+| `BZX55C6V2` | Zener 6.2 V at 5 mA 500 mW | DO-35 |
+| `BZX55C10` | Zener 10 V at 5 mA 500 mW | DO-35 |
+| `PDZ12B` | Zener 12 V at 5 mA 400 mW | SOD-323 |
+| `1N4742A` | Zener 12 V at 21 mA 1.3 W | DO-41 |
+| `BZX55C18` | Zener 18 V at 5 mA 500 mW | DO-35 |
+| `BZX55C30` | Zener 30 V at 5 mA 500 mW | DO-35 |
+| `BZX55C68` | Zener 68 V at 2.5 mA 500 mW | DO-35 |
+
+### LEDs
+
+These generic models use the listed forward voltages at 20 mA.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `LED_RED` | Generic Red LED 2.0 V at 20 mA | 5 mm |
+| `LED_GREEN` | Generic Green LED 2.2 V at 20 mA | 5 mm |
+| `LED_BLUE` | Generic Blue LED 3.1 V at 20 mA | 5 mm |
+| `LED_WHITE` | Generic White LED 3.2 V at 20 mA | 5 mm |
+
+## Field-effect transistors
+
+`rayslib-jfet-tht` contains four N-channel depletion-mode JFETs for biasing
+and switching exercises. The 2N7000 in `rayslib-mosfet-tht` is an enhancement-mode
+MOSFET. The TO-92 pin assignments follow onsemi data sheets. Check the pinout
+when substituting another manufacturer's part, especially the 2N3819.
+
+| Symbol | Type | Key characteristics | Pins 1 / 2 / 3 |
+|---|---|---|---|
+| `2N3819` | JFET | IDSS 2–20 mA, VGS(off) −8 V max | S / G / D |
+| `J111` | JFET | IDSS 20 mA min, VGS(off) −3 to −10 V | D / S / G |
+| `J112` | JFET | IDSS 5 mA min, VGS(off) −1 to −5 V | D / S / G |
+| `J113` | JFET | IDSS 2 mA min, VGS(off) −0.5 to −3 V | D / S / G |
+| `2N7000` | MOSFET | 60 V, 200 mA | S / G / D |
+
+## Operational amplifiers
+
+`rayslib-opamp-tht` contains three PDIP-8 devices. The frequencies are typical
+gain-bandwidth products. The historical TL072CP model predates the 5.25 MHz
+specification for the P package.
+
+| Symbol | Description | Package |
+|---|---|---|
+| `LM358P` | Dual Low-Power Op-Amp 700 kHz | PDIP-8 |
+| `TL072CP` | Dual Low-Noise JFET-Input Op-Amp 5.25 MHz | PDIP-8 |
+| `UA741CP` | Single General Purpose Op-Amp 1 MHz | PDIP-8 |
+
+## Potentiometer
+
+`rayslib-passive-tht` provides `R_Potentiometer`, a linear potentiometer with a
+horizontal ACP CA9 footprint. The `POTLIN` model exposes total resistance
+(`R`), wiper position (`POS`), and contact resistance (`RW`). The symbol
+defaults to 10 kΩ with the wiper at the midpoint. Pin 2 is the wiper.
+
+## Timer
+
+`rayslib-timer-tht` provides `NE555P`, a TI bipolar timer in PDIP-8 with a
+recommended supply range of 4.5–16 V. Its behavioral model supports astable
+oscillators and monostable pulse generators. Start transient simulations with
+a supply ramp or a brief low pulse on RESET. The [timer guide](TIMERS.md)
+includes a 138 Hz oscillator example, pin mapping, and model limitations.
