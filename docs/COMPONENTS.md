@@ -148,7 +148,7 @@ when substituting another manufacturer's part, especially the 2N3819.
 | `J111` | JFET | IDSS 20 mA min, VGS(off) −3 to −10 V | D / S / G |
 | `J112` | JFET | IDSS 5 mA min, VGS(off) −1 to −5 V | D / S / G |
 | `J113` | JFET | IDSS 2 mA min, VGS(off) −0.5 to −3 V | D / S / G |
-| `2N7000` | MOSFET | 60 V, 200 mA | S / G / D |
+| `2N7000` | MOSFET | N-Channel Enhancement 60 V 200 mA | S / G / D |
 
 ## Operational amplifiers
 
@@ -158,9 +158,9 @@ specification for the P package.
 
 | Symbol | Description | Package |
 |---|---|---|
-| `LM358P` | Dual Low-Power Op-Amp 700 kHz | PDIP-8 |
-| `TL072CP` | Dual Low-Noise JFET-Input Op-Amp 5.25 MHz | PDIP-8 |
-| `UA741CP` | Single General Purpose Op-Amp 1 MHz | PDIP-8 |
+| `LM358P` | Dual Low-Power 700 kHz | PDIP-8 |
+| `TL072CP` | Dual Low-Noise JFET-Input 5.25 MHz | PDIP-8 |
+| `UA741CP` | Single General Purpose 1 MHz | PDIP-8 |
 
 ## Potentiometer
 

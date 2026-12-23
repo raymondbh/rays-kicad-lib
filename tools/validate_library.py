@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate symbol-to-SPICE mappings and package source invariants."""
+"""Validate symbol descriptions, SPICE mappings, and package source invariants."""
 
 from __future__ import annotations
 
@@ -21,6 +21,52 @@ PROPERTY_RE = re.compile(r'\(property "([^"]+)" "([^"]*)"')
 TOP_SYMBOL_RE = re.compile(r'^\t\(symbol "([^"]+)"')
 PIN_NUMBER_RE = re.compile(r'^\s*\(number "([^"]+)"', re.MULTILINE)
 DEFINITION_RE = re.compile(r"^\s*\.(model|subckt)\s+(\S+)\s*(.*)$", re.IGNORECASE)
+
+
+NUMBER = r"[0-9]+(?:\.[0-9]+)?"
+VOLTAGE = rf"{NUMBER}m?V"
+CURRENT = rf"{NUMBER}[µunm]?A"
+SIGNAL_DIODE = r"(?:Fast Switching|Schottky)"
+CONNECTION = r"(?:Common Anode|Common Cathode|Series|Independent)"
+DIODE_FORMATS = (
+    rf"(?:Schottky )?Rectifier {VOLTAGE} {CURRENT}",
+    rf"{SIGNAL_DIODE} {VOLTAGE} {CURRENT}",
+    rf"(?:Dual|Triple) {SIGNAL_DIODE} {CONNECTION} {VOLTAGE} {CURRENT}",
+    rf"Zener {VOLTAGE} at {CURRENT} {NUMBER}m?W",
+    rf"Generic [A-Z][a-z]+ LED {VOLTAGE} at {CURRENT}",
+)
+
+
+def description_errors(library: str, name: str, description: str) -> list[str]:
+    """Check formatting independently of the data-sheet ratings."""
+    errors = []
+    if re.search(r"\b(?:diodes?|transistors?)\b", description, re.I):
+        errors.append("omit generic family names such as Diode and Transistor")
+    if description != " ".join(description.split()) or r"\n" in description:
+        errors.append("use one line and single spaces")
+    if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", description, re.I):
+        errors.append("omit the part number")
+    if re.search(r"\b(?:ngspice|pspice|spice|simulation|subckt)\b", description, re.I):
+        errors.append("keep simulation details in MODEL_SOURCES.md")
+    if re.search(r"\d (?:[pnuµmkMG]?(?:V|A|W|Hz|F|Ω)|mm)\b", description):
+        errors.append("join numbers and units")
+    package = r"(?:[A-Z0-9][\w.-]*|(?:Horizontal|Vertical) (?:THT|SMD))"
+    if not re.fullmatch(rf"[A-Z0-9][^,]*, {package}(?: \([^)]+\))?", description):
+        errors.append("expected 'Type/function key values, package' with an optional pinout note")
+    body = description.partition(",")[0]
+    if library.startswith("rayslib-mosfet-"):
+        if not re.fullmatch(rf"[NP]-Channel (?:Enhancement|Depletion) {VOLTAGE} {CURRENT}", body):
+            errors.append("expected channel, Enhancement or Depletion, voltage, and current")
+    if library.startswith("rayslib-opamp-"):
+        if re.search(r"\b(?:op[- ]?amp|operational amplifier)s?\b", body, re.I):
+            errors.append("omit the operational amplifier family name")
+    if library.startswith("rayslib-diode-"):
+        if not any(re.fullmatch(pattern, body) for pattern in DIODE_FORMATS):
+            errors.append("use the diode type, connection for arrays, and ratings in the documented order")
+    if library.startswith("rayslib-bjt-"):
+        if not re.search(rf" {VOLTAGE} {CURRENT} hFE [0-9]+(?:–[0-9]+| min)$", body):
+            errors.append("expected voltage, current, and hFE range or minimum")
+    return errors
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -95,6 +141,8 @@ def main() -> int:
         expected_value = name
         if properties["Value"] != expected_value:
             fail(errors, f"{path.name}:{name} has Value={properties['Value']}")
+        for issue in description_errors(path.stem, name, properties["Description"]):
+            fail(errors, f"{path.name}:{name} Description: {issue} (docs/SYMBOL_CONVENTIONS.md)")
         library = properties["Sim.Library"]
         if "\\" in library:
             fail(errors, f"{path.name}:{name} uses backslashes in Sim.Library")

@@ -13,24 +13,47 @@ Type/function key values, package (optional pinout note)
 ```
 
 Use the compact style of the original library: capitalize descriptive words,
-keep familiar abbreviations such as NPN, JFET, MOSFET, LED, and Op-Amp, and
+keep informative terms such as NPN, JFET-Input, and LED, and
 separate the package with a comma. Do not repeat the part number from `Value`.
-Omit redundant words such as `transistor` after NPN and `diode` after Zener.
+Omit generic family names such as `Diode` and `Transistor` when the library
+already identifies the family. Keep those terms in `ki_keywords` for searches.
 
 | Family | Content and example |
 |---|---|
 | BJT | Polarity, function, voltage, current and gain range: `NPN General Purpose 40V 200mA hFE 100–300, TO-92` |
 | BJT gain selection | Add the range for A/B/C variants: `NPN General Purpose 45V 100mA hFE 200–450, SOT-23` |
 | JFET | Channel, mode, voltage rating, maximum drain current if specified, IDSS and cutoff voltage: `N-Channel Depletion VDG 35V IDSS 2mA min VGS(off) -0.5 to -3V, TO-92` |
-| MOSFET | Channel, operating mode, voltage and current: `N-Channel E-MOSFET 60V 200mA, TO-92` |
+| MOSFET | Channel, operating mode, voltage and current: `N-Channel Enhancement 60V 200mA, TO-92` |
 | Rectifier | Voltage and current: `Rectifier 1000V 1A, DO-41` |
-| Schottky | Voltage and current: `Schottky Rectifier 40V 1A, DO-41` |
-| Switching diode | Voltage and current: `Fast Switching Diode 100V 150mA, DO-35` |
+| Schottky rectifier | Voltage and current: `Schottky Rectifier 40V 1A, DO-41` |
+| Schottky signal diode | Voltage and current: `Schottky 30V 200mA, SOT-23` |
+| Switching diode | Voltage and current: `Fast Switching 100V 150mA, DO-35` |
 | Zener | Voltage, test current and power: `Zener 12V at 21mA 1.3W, DO-41` |
 | LED | Color, forward voltage and test current: `Generic Red LED 2.0V at 20mA, 5mm` |
-| Operational amplifier | Channels, function and bandwidth: `Dual Low-Power Op-Amp 700kHz, PDIP-8` |
+| Operational amplifier | Channels, function and bandwidth: `Dual Low-Power 700kHz, PDIP-8` |
 | Timer | Technology, function and recommended supply range: `Bipolar Precision Timer 4.5–16V, PDIP-8` |
 | Potentiometer | Taper and mounting: `Linear Potentiometer, Horizontal THT` |
+
+### Dual and triple signal diodes
+
+Start with `Dual` or `Triple`, then give the diode type, internal connection,
+per-diode voltage and current, and package. Use `Common Anode`, `Common Cathode`,
+`Series`, or `Independent` for the connection. A single diode needs no count
+or connection label. These examples illustrate the format for new symbols.
+
+| Example | Description |
+|---|---|
+| BAT54A | `Dual Schottky Common Anode 30V 200mA, SOT-23` |
+| BAT54C | `Dual Schottky Common Cathode 30V 200mA, SOT-23` |
+| BAT54S | `Dual Schottky Series 30V 200mA, SOT-23` |
+| BAT54VV | `Triple Schottky Independent 30V 200mA, SOT666` |
+| BAS16VV | `Triple Fast Switching Independent 100V 200mA, SOT666` |
+
+Use the selected data sheet's package designation. Check loading conditions
+before applying a per-diode rating to several conducting channels. For example,
+the [BAS16VV data sheet](https://assets.nexperia.com/documents/data-sheet/BAS16VV.pdf)
+specifies 200 mA with a single diode loaded. Keep the connection in the search
+keywords too, for example `diode Schottky dual common-cathode SOT-23 SMD`.
 
 ### Values and notation
 
@@ -42,8 +65,11 @@ Omit redundant words such as `transistor` after NPN and `diode` after Zener.
 - BJT voltage/current values summarize collector-emitter voltage and collector
   current ratings. MOSFET values summarize drain-source voltage and drain
   current ratings. Use positive magnitudes for PNP rating summaries.
-- Rectifier and switching-diode values summarize repetitive peak reverse
-  voltage and average forward current, not surge current.
+- For rectifiers use repetitive peak reverse voltage and average forward
+  current. For signal diodes use repetitive peak reverse voltage and average
+  forward current where specified. If the data sheet gives only reverse
+  voltage and continuous forward current, use those ratings. Exclude surge
+  and repetitive peak forward currents.
 - Keep the test current for every Zener: `Zener <voltage> at <current> <power>,
   <package>`. Use nominal voltage; leave tolerance and min/max limits in the
   data sheet. Power ratings depend on the stated thermal conditions.
@@ -54,9 +80,10 @@ Omit redundant words such as `transistor` after NPN and `diode` after Zener.
   where applicable. If only a minimum is specified, use `hFE <value> min`.
   Do not substitute the model's BF value or small-signal gain for DC gain.
   Record the selected test conditions below rather than in the description.
-- Use `E-MOSFET` for enhancement mode (normally off at zero gate-source voltage)
-  and `D-MOSFET` for depletion mode (normally on at zero gate-source voltage).
-  Keep the channel designation: for example, `N-Channel E-MOSFET` for 2N7000.
+- In MOSFET libraries, follow `N-Channel` or `P-Channel` with `Enhancement`
+  or `Depletion`. Keep `MOSFET` in the search keywords.
+- In operational amplifier libraries, omit `Op-Amp` from the description.
+  Keep input technology such as `JFET-Input` and include `opamp` in the keywords.
 - Op-amp bandwidth values are typical gain-bandwidth products. Generic LED
   voltages are nominal model targets at the stated current, not manufacturer
   guarantees. Keep `Generic` for LEDs that have no selected manufacturer.
@@ -184,6 +211,12 @@ These details are important when maintaining the descriptions:
   [TI UA741 product data](https://www.ti.com/product/UA741) lists 1 MHz typical GBW.
 
 ## Review an update
+
+The validator checks the single-line format, spacing, package separator,
+part-number repetition, simulation terminology, BJT gain notation, MOSFET
+mode, redundant op-amp labels, and diode description patterns.
+Review the actual values, package, and internal
+connections against the data sheet by hand.
 
 Compare description values with the linked data sheet and verify the package
 matches the existing symbol. For metadata-only changes, check that the diff is

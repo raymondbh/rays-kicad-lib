@@ -53,7 +53,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual Low-Power Op-Amp 700kHz, PDIP-8"
+		(property "Description" "Dual Low-Power 700kHz, PDIP-8"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -357,7 +357,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual Low-Noise JFET-Input Op-Amp 5.25MHz, PDIP-8"
+		(property "Description" "Dual Low-Noise JFET-Input 5.25MHz, PDIP-8"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -661,7 +661,7 @@
 				)
 			)
 		)
-		(property "Description" "Single General Purpose Op-Amp 1MHz, PDIP-8"
+		(property "Description" "Single General Purpose 1MHz, PDIP-8"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

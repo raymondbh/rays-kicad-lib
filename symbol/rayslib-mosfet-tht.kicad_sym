@@ -23,7 +23,7 @@
 			(at 0 0 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" "N-Channel E-MOSFET 60V 200mA, TO-92"
+		(property "Description" "N-Channel Enhancement 60V 200mA, TO-92"
 			(at 0 0 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

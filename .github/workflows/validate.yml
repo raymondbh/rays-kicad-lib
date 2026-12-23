@@ -19,7 +19,10 @@ jobs:
       - name: Install ngspice
         run: sudo apt-get update && sudo apt-get install --yes ngspice
 
-      - name: Validate symbol and model mappings
+      - name: Test symbol description checks
+        run: python -m unittest discover -s tests
+
+      - name: Validate symbol descriptions and model mappings
         run: python tools/validate_library.py
 
       - name: Test SMD BJT package models
