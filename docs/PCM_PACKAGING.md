@@ -26,14 +26,21 @@ macromodels into the same transient analysis.
 The FET test checks DC data-sheet envelopes, JFET cutoff voltages, the MOSFET
 body diode, and transient switching.
 
-Run the SMD BJT and timer model tests and actual KiCad 10 netlist exports as well:
+Run the SMD diode, BJT and timer checks and actual KiCad 10 netlist exports as well:
 
 ```text
+python tests/check_smd_diodes.py
+python tests/check_smd_diodes.py --kicad-cli kicad-cli
 python tests/check_bjt_models.py
 python tests/check_bjt_kicad.py --kicad-cli kicad-cli
 python tests/check_timer_models.py
 python tests/check_timer_kicad.py --kicad-cli kicad-cli
 ```
+
+The diode checks cover the ten [SMD signal and rectifier packages](COMPONENTS.md#smd-signal-diodes-and-rectifiers).
+They verify symbol pins, forward voltage, reverse leakage, capacitance and
+switching of the triple devices. With `--kicad-cli` they also check SPICE and
+PCB pin order, one component per package, and partially placed triple devices.
 
 The BJT checks cover all 16 new package models (32 transistor sections), physical
 pin ordering and one PCB/BOM component per package. Generated decks, schematics
@@ -50,6 +57,7 @@ separate Python or ngspice installation. For example, in PowerShell:
 
 ```powershell
 $env:NGSPICE_DLL = 'C:/Program Files/KiCad/10.0/bin/ngspice.dll'
+& 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_smd_diodes.py --kicad-cli 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_bjt_models.py
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tools/run_ngspice.py tests/smoke/fets.cir
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_bjt_kicad.py --kicad-cli 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'

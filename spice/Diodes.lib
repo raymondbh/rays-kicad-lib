@@ -455,3 +455,73 @@ DRECT A K D_1N4007
 + TT=2.23u EG=1.05743 XTI=5 FC=0.5 TNOM=25
 + )
 .ends 1N4007
+
+* SMD packages in physical pin order. Nominal educational approximations.
+* See MODEL_SOURCES.md for references, test points and limitations.
+* BAT54: Schottky 30V 200mA, SOT-23 (pin 2 open)
+.subckt BAT54 1 2 3
+D1 1 3 D_BAT54
+.model D_BAT54 D (IS=25n N=1.05 RS=2.8 CJO=12p VJ=0.4 M=0.4 EG=0.69 BV=30 IBV=10u TNOM=25)
+.ends BAT54
+
+* BAT54A: Dual Schottky Common Anode 30V 200mA, SOT-23
+.subckt BAT54A 1 2 3
+D1 3 1 D_BAT54A
+D2 3 2 D_BAT54A
+.model D_BAT54A D (IS=25n N=1.05 RS=2.8 CJO=12p VJ=0.4 M=0.4 EG=0.69 BV=30 IBV=10u TNOM=25)
+.ends BAT54A
+
+* BAT54C: Dual Schottky Common Cathode 30V 200mA, SOT-23
+.subckt BAT54C 1 2 3
+D1 1 3 D_BAT54C
+D2 2 3 D_BAT54C
+.model D_BAT54C D (IS=25n N=1.05 RS=2.8 CJO=12p VJ=0.4 M=0.4 EG=0.69 BV=30 IBV=10u TNOM=25)
+.ends BAT54C
+
+* BAT54S: Dual Schottky Series 30V 200mA, SOT-23
+.subckt BAT54S 1 2 3
+D1 1 3 D_BAT54S
+D2 3 2 D_BAT54S
+.model D_BAT54S D (IS=25n N=1.05 RS=2.8 CJO=12p VJ=0.4 M=0.4 EG=0.69 BV=30 IBV=10u TNOM=25)
+.ends BAT54S
+
+* BAT54VV: Triple Schottky Independent 30V 200mA, SOT666
+.subckt BAT54VV 1 2 3 4 5 6
+D1 1 6 D_BAT54VV
+D2 2 5 D_BAT54VV
+D3 3 4 D_BAT54VV
+.model D_BAT54VV D (IS=25n N=1.05 RS=2.8 CJO=12p VJ=0.4 M=0.4 EG=0.69 BV=30 IBV=10u TNOM=25)
+.ends BAT54VV
+
+* BAS16VV: Triple Fast Switching Independent 100V 200mA, SOT666
+.subckt BAS16VV 1 2 3 4 5 6
+D1 1 6 D_BAS16VV
+D2 2 5 D_BAS16VV
+D3 3 4 D_BAS16VV
+.model D_BAS16VV D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAS16VV
+
+* BAV99: Dual Fast Switching Series 100V 215mA, SOT-23
+.subckt BAV99 1 2 3
+D1 1 3 D_BAV99
+D2 3 2 D_BAV99
+.model D_BAV99 D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAV99
+
+* SS14: Schottky Rectifier 40V 1A, SMA
+.subckt SS14 1 2
+D1 2 1 D_SS14
+.model D_SS14 D (IS=1u RS=60m CJO=180p N=1.1 VJ=0.4 M=0.41 EG=0.69 BV=40 IBV=100u TNOM=25)
+.ends SS14
+
+* SS34: Schottky Rectifier 40V 3A, SMC
+.subckt SS34 1 2
+D1 2 1 D_SS34
+.model D_SS34 D (IS=3u RS=20m CJO=480p N=1.1 VJ=0.4 M=0.41 EG=0.69 BV=40 IBV=100u TNOM=25)
+.ends SS34
+
+* SS54: Schottky Rectifier 40V 5A, SMC
+.subckt SS54 1 2
+D1 2 1 D_SS54
+.model D_SS54 D (IS=5u RS=12m CJO=665p N=1.1 VJ=0.4 M=0.41 EG=0.69 BV=40 IBV=100u TNOM=25)
+.ends SS54

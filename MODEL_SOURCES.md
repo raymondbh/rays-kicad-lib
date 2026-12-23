@@ -34,6 +34,9 @@ symbol and exercised by an ngspice smoke test or focused regression test.
 |---|---|---|
 | `1N5817`, `1N5818`, `1N5819` | Used | Historical imported models; exact source not recorded |
 | `PDZ12B` | Used | Historical imported model; exact source not recorded |
+| `BAT54`, `BAT54A`, `BAT54C`, `BAT54S`, `BAT54VV` | Used | Repository-authored Schottky models based on Nexperia data sheets |
+| `BAS16VV`, `BAV99` | Used | Repository-authored silicon switching models based on Nexperia data sheets |
+| `SS14`, `SS34`, `SS54` | Used | Repository-authored rectifier approximations for Vishay SS14/SS34 and TRR SS54 |
 | `1N4148` | Used | Generic switching model calibrated to the official Vishay data sheet |
 | `1N4742A` | Used | Generic DC model calibrated to the official Vishay data sheet; no manufacturer SPICE model is bundled |
 | `LED_RED`, `LED_GREEN`, `LED_BLUE`, `LED_WHITE` | Used | Generic models calibrated to the documented forward voltage at 20 mA |
@@ -51,6 +54,32 @@ The October 2026 symbol metadata review uses the current
 is specified at 5 mA and BZX55C68 at 2.5 mA. Their previous descriptions used
 2 mA and 1 mA. The model parameters were not changed or recalibrated during
 this review; the revised descriptions do not establish a new model calibration.
+
+### SMD signal diodes and rectifiers
+
+The [component catalog](docs/COMPONENTS.md#smd-signal-diodes-and-rectifiers)
+links each selected data sheet and lists the anode/cathode pin pairs.
+Each subcircuit uses physical package pin order, including the open terminal
+on BAT54. The junctions within each family share nominal parameters.
+
+The following are ngspice results at 25 °C. The models use saturation
+current, ideality factor and series resistance to approximate forward
+conduction within the data-sheet limits. Capacitance values are small-signal
+estimates at 1 MHz.
+
+| Family | Forward voltage | Capacitance | Reverse leakage check |
+|---|---|---|---|
+| BAT54 variants | 0.289 V at 1 mA, 0.376 V at 10 mA, 0.690 V at 100 mA | 7.27 pF at 1 V reverse | Below 2 µA at 25 V |
+| BAS16VV and BAV99 | 0.608 V at 1 mA, 0.725 V at 10 mA, 1.019 V at 150 mA | 1.40 pF at zero bias | Below 0.5 µA at 80 V |
+| SS14, SS34, SS54 | 0.450 V at 1, 3 and 5 A respectively | 67, 180 and 249 pF respectively at 4 V reverse | Below 0.5 mA at 35 V |
+
+The rectifiers scale saturation current and series resistance with rated
+current. Their capacitances are illustrative. The silicon models use a 2 ns
+transit time to approximate stored charge. Schottky models use junction
+capacitance without minority-carrier storage. The switching test checks
+clamping, release and channel isolation. Reverse recovery time, switching
+losses, breakdown, leakage over temperature, package parasitics and thermal
+coupling have no measured calibration. The models do not enforce power limits.
 
 ## `spice/OpAmps.lib`
 

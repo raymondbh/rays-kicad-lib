@@ -1,6 +1,6 @@
 # Component catalog
 
-The library contains 65 symbols across nine KiCad libraries. Search for a symbol
+The library contains 75 symbols across nine KiCad libraries. Search for a symbol
 by its exact name in KiCad. THT means through-hole mounting and SMD means
 surface mounting.
 
@@ -8,7 +8,7 @@ surface mounting.
 |---|---:|
 | [Through-hole bipolar transistors](#through-hole-bipolar-transistors) | 8 |
 | [Surface-mount bipolar transistors](#surface-mount-bipolar-transistors) | 22 |
-| [Diodes and LEDs](#diodes-and-leds) | 25 |
+| [Diodes and LEDs](#diodes-and-leds) | 35 |
 | [Field-effect transistors](#field-effect-transistors) | 5 |
 | [Operational amplifiers](#operational-amplifiers) | 3 |
 | [Potentiometer](#potentiometer) | 1 |
@@ -84,10 +84,40 @@ transistors and omit thermal coupling and production mismatch.
 
 ## Diodes and LEDs
 
-`rayslib-diode-tht` contains the through-hole devices. The surface-mount PDZ12B
-is in `rayslib-diode-smd`.
+`rayslib-diode-smd` contains the ten packages below and the PDZ12B Zener.
+The remaining devices are in `rayslib-diode-tht`.
 
-### Switching diode and rectifiers
+### SMD signal diodes and rectifiers
+
+Each arrow gives the physical anode → cathode pin numbers. Follow the symbol
+links for the selected data sheets and loading conditions. Signal diode
+currents are per junction. Check the package limits before loading several
+junctions at once.
+
+| Symbol | Description | Package | Pins |
+|---|---|---|---|
+| [`BAT54`](https://assets.nexperia.com/documents/data-sheet/BAT54.pdf) | Schottky 30 V 200 mA | SOT-23 | 1 → 3 |
+| [`BAT54A`](https://assets.nexperia.com/documents/data-sheet/BAT54A.pdf) | Dual Schottky Common Anode 30 V 200 mA | SOT-23 | 3 → 1, 3 → 2 |
+| [`BAT54C`](https://assets.nexperia.com/documents/data-sheet/BAT54C.pdf) | Dual Schottky Common Cathode 30 V 200 mA | SOT-23 | 1 → 3, 2 → 3 |
+| [`BAT54S`](https://assets.nexperia.com/documents/data-sheet/BAT54S.pdf) | Dual Schottky Series 30 V 200 mA | SOT-23 | 1 → 3, 3 → 2 |
+| [`BAT54VV`](https://assets.nexperia.com/documents/data-sheet/BAT54VV.pdf) | Triple Schottky Independent 30 V 200 mA | SOT666 | 1 → 6, 2 → 5, 3 → 4 |
+| [`BAS16VV`](https://assets.nexperia.com/documents/data-sheet/BAS16VV.pdf) | Triple Fast Switching Independent 100 V 200 mA | SOT666 | 1 → 6, 2 → 5, 3 → 4 |
+| [`BAV99`](https://assets.nexperia.com/documents/data-sheet/BAV99_SER.pdf) | Dual Fast Switching Series 100 V 215 mA | SOT-23 | 1 → 3, 3 → 2 |
+| [`SS14`](https://www.vishay.com/docs/88746/ss12.pdf) | Schottky Rectifier 40 V 1 A | SMA | 2 → 1 |
+| [`SS34`](https://www.vishay.com/docs/88751/ss32.pdf) | Schottky Rectifier 40 V 3 A | SMC | 2 → 1 |
+| [`SS54`](https://www.trrsemicon.com/Content/upload/pdf/202337086/SS54.pdf?rnd=876) | Schottky Rectifier 40 V 5 A | SMC | 2 → 1 |
+
+BAT54 pin 2 is internally unconnected. Each dual has one symbol with a shared
+terminal on pin 3. For BAT54VV and BAS16VV, place units A, B and C with the
+same reference (for example D1A, D1B and D1C). They share one SOT-666
+footprint, BOM entry and SPICE instance. The three junctions are independent.
+For simulation, give unused junctions a defined bias to avoid floating nodes.
+
+SS14 uses the Vishay SMA footprint size, and SS34 uses Vishay's SMC size.
+SS54 uses the SMC option in the linked data sheet. Check the ordered package
+before assembly because SS54 is also available in SMB.
+
+### Through-hole switching diode and rectifiers
 
 The 1N4148 is intended for fast signal switching. The 1N400x and Schottky
 1N581x families offer a choice of reverse-voltage ratings at 1 A.

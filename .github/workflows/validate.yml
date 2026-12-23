@@ -25,6 +25,9 @@ jobs:
       - name: Validate symbol descriptions and model mappings
         run: python tools/validate_library.py
 
+      - name: Test SMD diode packages
+        run: python tests/check_smd_diodes.py
+
       - name: Test SMD BJT package models
         run: python tests/check_bjt_models.py
 
