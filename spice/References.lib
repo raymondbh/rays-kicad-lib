@@ -1,0 +1,25 @@
+* Nominal TL431AC educational model at 25 C. TI SLVS543S, sections 5 and 6.8.
+* Symbol mappings translate KiCad pad numbers to K, REF, A for both packages.
+.subckt TL431ACLP K REF A
+XCORE K REF A __TL431AC
+.ends TL431ACLP
+
+.subckt TL431ACDBZR K REF A
+XCORE K REF A __TL431AC
+.ends TL431ACDBZR
+
+* All voltages are relative to the anode. See MODEL_SOURCES.md for limits.
+.subckt __TL431AC K REF A
+* Reference input current, off-state leakage and nominal bias knee.
+BREF REF A I=2u*tanh(V(REF,A)/0.5)
+ROFF K A 360meg
+BIAS K A I=200u*(1+tanh((V(REF,A)-2.34)/0.06))*max(0,min(1,V(K,A)/2.4))
+* Dominant pole on reference error. Bound overdrive for comparator operation.
+BERR ERR A V=max(-100m,min(30m,V(REF,A)-2.495))
+RP ERR POLE 1k
+CP POLE A 27n
+* Approximately 5 S around 10 mA. Cathode feedthrough gives -1.4 mV/V
+* up to 10 V and -1 mV/V above it. Approximate low-voltage compliance.
+BOUT K A I=max(0,min(0.5*(V(K,A)-1.9),9.6m+5*(V(POLE,A)
++ +0.0014*(min(10,V(K,A))-2.495)+0.001*max(0,V(K,A)-10))))
+.ends __TL431AC

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
 from kicad_sexpr import parse, children, child, properties
 from check_timer_models import astable_deck, run_deck
+from validate_library import symbol_blocks
 
 
 def uid():
@@ -28,8 +29,8 @@ def main():
     args = parser.parse_args()
     output = ROOT/'dist/timer-kicad'
     output.mkdir(parents=True, exist_ok=True)
-    library = (ROOT/'symbol/rayslib-timer-tht.kicad_sym').read_text(encoding='utf-8')
-    block = library[library.index('\t(symbol "NE555P"'):].rstrip().removesuffix('\n)')
+    library = ROOT/'symbol/rayslib-analog-tht.kicad_sym'
+    block = '\n'.join(dict(symbol_blocks(library))['NE555P']).rstrip().removesuffix('\n)')
     symbol = parse(block)
     props = properties(symbol)
     pins = [p for body in children(symbol, 'symbol') for p in children(body, 'pin')]
@@ -40,7 +41,7 @@ def main():
     assert props['Footprint'] == 'Package_DIP:DIP-8_W7.62mm'
     assert props['Datasheet'] == 'https://www.ti.com/lit/ds/symlink/ne555.pdf'
     root_id = uid()
-    lib_id = 'rayslib-timer-tht:NE555P'
+    lib_id = library.stem + ':NE555P'
     embedded = block.replace('(symbol "NE555P"', f'(symbol "{lib_id}"', 1)
     path = output/'NE555P.kicad_sch'
     lines = [f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {root_id}) (paper "A4")',

@@ -17,6 +17,8 @@ INSTALLED_IDENTIFIER = IDENTIFIER.replace(".", "_")
 REPOSITORY_BASE_URL = "https://raw.githubusercontent.com/raymondbh/rays-kicad-lib/main"
 RELEASE_BASE_URL = "https://github.com/raymondbh/rays-kicad-lib/releases/download"
 SYMBOL_FILES = (
+    "rayslib-analog-smd.kicad_sym",
+    "rayslib-analog-tht.kicad_sym",
     "rayslib-bjt-smd.kicad_sym",
     "rayslib-bjt-tht.kicad_sym",
     "rayslib-diode-smd.kicad_sym",
@@ -25,11 +27,10 @@ SYMBOL_FILES = (
     "rayslib-mosfet-tht.kicad_sym",
     "rayslib-opamp-tht.kicad_sym",
     "rayslib-passive-tht.kicad_sym",
-    "rayslib-timer-tht.kicad_sym",
 )
 SPICE_FILES = (
     "BJT_NPN.lib", "BJT_PNP.lib", "BJT_Arrays.lib", "Diodes.lib", "JFET.lib", "MOSFET.lib",
-    "OpAmps.lib", "Passives.lib", "Timers.lib",
+    "OpAmps.lib", "Passives.lib", "References.lib", "Timers.lib",
 )
 SOURCE_PREFIX = "${KICAD_RAYSLIB}/spice/"
 PCM_PREFIX = f"${{KICAD10_3RD_PARTY}}/symbols/{INSTALLED_IDENTIFIER}/spice/"

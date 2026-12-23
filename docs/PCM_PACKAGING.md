@@ -26,13 +26,15 @@ macromodels into the same transient analysis.
 The FET test checks DC data-sheet envelopes, JFET cutoff voltages, the MOSFET
 body diode, and transient switching.
 
-Run the SMD diode, BJT and timer checks and actual KiCad 10 netlist exports as well:
+Run the SMD diode, BJT, reference and timer checks and KiCad 10 netlist exports as well:
 
 ```text
 python tests/check_smd_diodes.py
 python tests/check_smd_diodes.py --kicad-cli kicad-cli
 python tests/check_bjt_models.py
 python tests/check_bjt_kicad.py --kicad-cli kicad-cli
+python tests/check_tl431.py
+python tests/check_tl431.py --kicad-cli kicad-cli
 python tests/check_timer_models.py
 python tests/check_timer_kicad.py --kicad-cli kicad-cli
 ```
@@ -46,6 +48,11 @@ The BJT checks cover all 16 new package models (32 transistor sections), physica
 pin ordering and one PCB/BOM component per package. Generated decks, schematics
 and logs are stored in `dist/`. CI runs the static and ngspice checks; the KiCad
 export test requires a local KiCad 10 installation.
+
+The TL431 tests cover both packages, DC regulation, leakage, reference current,
+AC gain and impedance, line and load changes, and comparator switching.
+With `--kicad-cli`, the divider tests use the exported SPICE instances and
+check PCB pad assignments. See [shunt references](COMPONENTS.md#shunt-references).
 
 The timer tests verify NE555 astable and monostable timing, latch priorities,
 CONT modulation, deterministic startup and loaded output/discharge behavior at
@@ -61,6 +68,7 @@ $env:NGSPICE_DLL = 'C:/Program Files/KiCad/10.0/bin/ngspice.dll'
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_bjt_models.py
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tools/run_ngspice.py tests/smoke/fets.cir
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_bjt_kicad.py --kicad-cli 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
+& 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_tl431.py --kicad-cli 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_timer_models.py
 & 'C:/Program Files/KiCad/10.0/bin/python.exe' tests/check_timer_kicad.py --kicad-cli 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
 ```

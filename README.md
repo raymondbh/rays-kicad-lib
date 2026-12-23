@@ -56,6 +56,10 @@ ${KICAD_RAYSLIB}/spice/Diodes.lib
 
 ## Library documentation
 
+Upgrading from 1.4.0 with an existing NE555P schematic? Follow the
+[timer migration steps](docs/TIMERS.md#migrating-existing-schematics)
+to switch to the new analog library.
+
 - [Model sources](MODEL_SOURCES.md) covers provenance, calibration, and limitations.
 - [Symbol conventions](docs/SYMBOL_CONVENTIONS.md) explains how to write descriptions,
   keywords, and data-sheet references.

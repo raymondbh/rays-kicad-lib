@@ -32,6 +32,7 @@ already identifies the family. Keep those terms in `ki_keywords` for searches.
 | LED | Color, forward voltage and test current: `Generic Red LED 2.0V at 20mA, 5mm` |
 | Operational amplifier | Channels, function and bandwidth: `Dual Low-Power 700kHz, PDIP-8` |
 | Timer | Technology, function and recommended supply range: `Bipolar Precision Timer 4.5–16V, PDIP-8` |
+| Adjustable shunt | Function, nominal reference to maximum cathode voltage, maximum recommended cathode current and initial tolerance: `Adjustable Shunt Regulator 2.495–36V 100mA 1%, TO-92` |
 | Potentiometer | Taper and mounting: `Linear Potentiometer, Horizontal THT` |
 
 ### Dual and triple signal diodes

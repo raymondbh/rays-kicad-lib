@@ -12,6 +12,13 @@ from validate_library import description_errors
 
 
 class DescriptionTests(unittest.TestCase):
+    def test_adjustable_shunt(self):
+        valid = "Adjustable Shunt Regulator 2.495–36V 100mA 1%, TO-92"
+        for desc in (valid, valid.replace(" 1%", ""), valid.replace("–", "-")):
+            with self.subTest(description=desc):
+                errors = description_errors("rayslib-analog-tht", "TL431ACLP", desc)
+                self.assertEqual(bool(errors), desc != valid)
+
     def test_mosfet_mode(self):
         for mode in ("Enhancement", "Depletion", "E-MOSFET", "D-MOSFET", "MOSFET"):
             with self.subTest(mode=mode):

@@ -1,6 +1,6 @@
 # Component catalog
 
-The library contains 75 symbols across nine KiCad libraries. Search for a symbol
+The library contains 77 symbols across ten KiCad libraries. Search for a symbol
 by its exact name in KiCad. THT means through-hole mounting and SMD means
 surface mounting.
 
@@ -12,6 +12,7 @@ surface mounting.
 | [Field-effect transistors](#field-effect-transistors) | 5 |
 | [Operational amplifiers](#operational-amplifiers) | 3 |
 | [Potentiometer](#potentiometer) | 1 |
+| [Shunt references](#shunt-references) | 2 |
 | [Timer](#timer) | 1 |
 
 The tables summarize the physical parts using the KiCad symbol descriptions.
@@ -199,9 +200,33 @@ horizontal ACP CA9 footprint. The `POTLIN` model exposes total resistance
 (`R`), wiper position (`POS`), and contact resistance (`RW`). The symbol
 defaults to 10 kΩ with the wiper at the midpoint. Pin 2 is the wiper.
 
+## Shunt references
+
+| Symbol | Library | Description | Package | KiCad pads 1 / 2 / 3 |
+|---|---|---|---|---|
+| [`TL431ACLP`](https://www.ti.com/product/TL431/part-details/TL431ACLP) | `rayslib-analog-tht` | Adjustable Shunt Regulator 2.495–36 V 100 mA 1% | TO-92 | REF / A / K |
+| [`TL431ACDBZR`](https://www.ti.com/product/TL431/part-details/TL431ACDBZR) | `rayslib-analog-smd` | Adjustable Shunt Regulator 2.495–36 V 100 mA 1% | SOT-23 | K / REF / A |
+
+K is the cathode, A the anode and REF the feedback input. The 1% grade
+describes initial reference tolerance at 25 °C. The recommended cathode
+current range is 1–100 mA, subject to package power limits.
+
+**TO-92 orientation matters.** With the flat face toward you and leads down,
+the LP leads read REF, A, K from left to right. TI drawing LP0003A numbers
+them 3, 2, 1. KiCad's straight-lead `Package_TO_SOT_THT:TO-92_Inline`
+numbers those same positions 1, 2, 3 at 1.27 mm pitch. The symbol uses
+KiCad pad numbers. See [TI SLVS543S](https://www.ti.com/lit/ds/symlink/tl431.pdf),
+Table 5-1 and the LP package outline. The SOT-23 symbol uses TI DBZ numbers.
+
+For a nominal 5 V shunt, connect A to ground, feed K from 12 V through
+680 Ω and use two 10 kΩ resistors from K to REF and REF to A. Take the
+output at K. For a 2.495 V reference, remove the divider, keep the feed
+resistor and connect REF directly to K. See the
+[model notes](../MODEL_SOURCES.md#spicereferenceslib) for simulation limits.
+
 ## Timer
 
-`rayslib-timer-tht` provides `NE555P`, a TI bipolar timer in PDIP-8 with a
+`rayslib-analog-tht` provides `NE555P`, a TI bipolar timer in PDIP-8 with a
 recommended supply range of 4.5–16 V. Its behavioral model supports astable
 oscillators and monostable pulse generators. Start transient simulations with
 a supply ramp or a brief low pulse on RESET. The [timer guide](TIMERS.md)

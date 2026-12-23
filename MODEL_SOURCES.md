@@ -188,6 +188,28 @@ to separate nominal matching from Early-effect error. These regressions do not
 establish full data-sheet compliance. `tests/check_bjt_kicad.py` verifies actual
 KiCad SPICE/PCB exports, including package grouping and an omitted unit.
 
+## `spice/References.lib`
+
+The repository-authored `TL431ACLP` and `TL431ACDBZR` wrappers share a nominal
+25 °C core. Both use K, REF, A terminal order. The [package mapping](docs/COMPONENTS.md#shunt-references)
+accounts for the different pad numbering of the TO-92 and SOT-23 footprints.
+The electrical targets come from [TI SLVS543S](https://www.ti.com/lit/ds/symlink/tl431.pdf),
+section 6.8 and Figures 6-10 and 6-11.
+
+- With REF tied to K, the model gives 2.495 V at 10 mA and about 0.20 Ω
+  small-signal impedance at 1 kHz. The bias knee approximates 0.4 mA.
+  Use at least 1 mA for regulation. The REF input draws about 2 µA.
+- The reference shifts by approximately −1.4 mV/V up to 10 V and −1 mV/V
+  above 10 V. A 360 MΩ leakage path gives 0.1 µA at 36 V with REF grounded.
+- A 5 S transconductance and one dominant pole approximate the gain trend.
+  With a 232 Ω load the regression circuit gives about 53 dB at 1 kHz and
+  28 dB at 100 kHz. Comparator overdrive and low-state voltage are approximate.
+
+Use these models for divider selection, line and load steps, and qualitative
+comparator exercises. The 1% production range, temperature drift, noise,
+thermal limits, reverse bias and overload protection are outside the model.
+The single pole cannot predict phase margin or capacitive-load stability.
+
 ## `spice/Timers.lib`
 
 | Model | Status | Provenance |

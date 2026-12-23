@@ -1,6 +1,6 @@
 # NE555 timer
 
-`rayslib-timer-tht:NE555P` represents the Texas Instruments bipolar timer in
+`rayslib-analog-tht:NE555P` represents the Texas Instruments bipolar timer in
 PDIP-8. The footprint is `Package_DIP:DIP-8_W7.62mm`. Recommended supply limits
 are 4.5 to 16 V; electrical characteristics are specified at 5 to 15 V in
 [TI SLFS022K](https://www.ti.com/lit/ds/symlink/ne555.pdf).
@@ -20,6 +20,21 @@ are 4.5 to 16 V; electrical characteristics are specified at 5 to 15 V in
 pin order. `Sim.Pins` explicitly maps every terminal. The internal ground port
 is named VSS to avoid ngspice's special treatment of the name GND. Pin 1 must
 be wired; the model also supports circuits whose local ground is above 0 V.
+
+## Migrating existing schematics
+
+The timer library from version 1.4.0 has been merged into the through-hole
+analog library. The NE555P graphics, pin positions, footprint and SPICE
+model are unchanged. Existing schematics retain their embedded symbol.
+
+1. After upgrading, check that `rayslib-analog-tht` is available. For a
+   manual installation, register `symbol/rayslib-analog-tht.kicad_sym`
+   and replace the obsolete timer library entry.
+2. In a copy of the schematic, use **Change Symbols** to replace
+   `rayslib-timer-tht:NE555P` with `rayslib-analog-tht:NE555P`.
+   Use the installed nicknames, including the PCM prefix where applicable.
+3. Check the existing reference, wiring and any custom fields before saving.
+   The new library ID is needed for subsequent updates from the library.
 
 ## Simulation setup
 

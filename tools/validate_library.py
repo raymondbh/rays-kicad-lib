@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SYMBOL_DIR = ROOT / "symbol"
 SPICE_DIR = ROOT / "spice"
 
-EXPECTED_SYMBOLS = 75
+EXPECTED_SYMBOLS = 77
 PROPERTY_RE = re.compile(r'\(property "([^"]+)" "([^"]*)"')
 TOP_SYMBOL_RE = re.compile(r'^\t\(symbol "([^"]+)"')
 PIN_NUMBER_RE = re.compile(r'^\s*\(number "([^"]+)"', re.MULTILINE)
@@ -54,6 +54,9 @@ def description_errors(library: str, name: str, description: str) -> list[str]:
     if not re.fullmatch(rf"[A-Z0-9][^,]*, {package}(?: \([^)]+\))?", description):
         errors.append("expected 'Type/function key values, package' with an optional pinout note")
     body = description.partition(",")[0]
+    if library.startswith("rayslib-analog-") and "shunt" in body.lower():
+        if not re.fullmatch(rf"Adjustable Shunt Regulator {NUMBER}–{VOLTAGE} {CURRENT} {NUMBER}%", body):
+            errors.append("expected adjustable shunt voltage range, maximum current and tolerance")
     if library.startswith("rayslib-mosfet-"):
         if not re.fullmatch(rf"[NP]-Channel (?:Enhancement|Depletion) {VOLTAGE} {CURRENT}", body):
             errors.append("expected channel, Enhancement or Depletion, voltage, and current")
