@@ -39,10 +39,10 @@ python tests/check_timer_models.py
 python tests/check_timer_kicad.py --kicad-cli kicad-cli
 ```
 
-The diode checks cover the ten [SMD signal and rectifier packages](COMPONENTS.md#smd-signal-diodes-and-rectifiers).
+The diode checks cover the sixteen [SMD signal and rectifier packages](COMPONENTS.md#smd-signal-diodes-and-rectifiers).
 They verify symbol pins, forward voltage, reverse leakage, capacitance and
-switching of the triple devices. With `--kicad-cli` they also check SPICE and
-PCB pin order, one component per package, and partially placed triple devices.
+switching and isolation of the multi-unit devices. With `--kicad-cli` they also check SPICE and
+PCB pin order, one component per package, and partially placed multi-unit devices.
 
 The BJT checks cover all 16 new package models (32 transistor sections), physical
 pin ordering and one PCB/BOM component per package. Generated decks, schematics

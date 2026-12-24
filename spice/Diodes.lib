@@ -508,6 +508,48 @@ D2 3 2 D_BAV99
 .model D_BAV99 D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
 .ends BAV99
 
+* BAS16: Fast Switching 100V 215mA, SOT-23
+.subckt BAS16 1 2 3
+D1 1 3 D_BAS16
+.model D_BAS16 D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAS16
+
+* BAS16W: Fast Switching 100V 175mA, SOT323
+.subckt BAS16W 1 2 3
+D1 1 3 D_BAS16W
+.model D_BAS16W D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAS16W
+
+* BAS16J: Fast Switching 100V 250mA, SOD323F
+.subckt BAS16J 1 2
+D1 2 1 D_BAS16J
+.model D_BAS16J D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAS16J
+
+* BAS16VY: Triple Fast Switching Independent 100V 200mA, SOT363-3
+.subckt BAS16VY 1 2 3 4 5 6
+D1 1 6 D_BAS16VY
+D2 2 5 D_BAS16VY
+D3 3 4 D_BAS16VY
+.model D_BAS16VY D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAS16VY
+
+* BAV99S: Quad Fast Switching Two Series Pairs 100V 200mA, SOT363-3
+.subckt BAV99S 1 2 3 4 5 6
+D1 1 6 D_BAV99S
+D2 6 2 D_BAV99S
+D3 4 3 D_BAV99S
+D4 3 5 D_BAV99S
+.model D_BAV99S D (IS=2n N=1.8 RS=1.2 CJO=1.4p VJ=0.7 M=0.35 TT=2n BV=100 IBV=1u TNOM=25)
+.ends BAV99S
+
+* BAV199: Dual Low-Leakage Series 85V 160mA, SOT-23
+.subckt BAV199 1 2 3
+D1 1 3 D_BAV199
+D2 3 2 D_BAV199
+.model D_BAV199 D (IS=3p N=1.35 RS=1.5 CJO=2p VJ=0.7 M=0.35 TT=1u BV=85 IBV=1u TNOM=25)
+.ends BAV199
+
 * SS14: Schottky Rectifier 40V 1A, SMA
 .subckt SS14 1 2
 D1 2 1 D_SS14

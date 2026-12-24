@@ -1,6 +1,6 @@
 # Component catalog
 
-The library contains 77 symbols across ten KiCad libraries. Search for a symbol
+The library contains 83 symbols across ten KiCad libraries. Search for a symbol
 by its exact name in KiCad. THT means through-hole mounting and SMD means
 surface mounting.
 
@@ -8,7 +8,7 @@ surface mounting.
 |---|---:|
 | [Through-hole bipolar transistors](#through-hole-bipolar-transistors) | 8 |
 | [Surface-mount bipolar transistors](#surface-mount-bipolar-transistors) | 22 |
-| [Diodes and LEDs](#diodes-and-leds) | 35 |
+| [Diodes and LEDs](#diodes-and-leds) | 41 |
 | [Field-effect transistors](#field-effect-transistors) | 5 |
 | [Operational amplifiers](#operational-amplifiers) | 3 |
 | [Potentiometer](#potentiometer) | 1 |
@@ -85,7 +85,7 @@ transistors and omit thermal coupling and production mismatch.
 
 ## Diodes and LEDs
 
-`rayslib-diode-smd` contains the ten packages below and the PDZ12B Zener.
+`rayslib-diode-smd` contains the sixteen packages below and the PDZ12B Zener.
 The remaining devices are in `rayslib-diode-tht`.
 
 ### SMD signal diodes and rectifiers
@@ -104,14 +104,26 @@ junctions at once.
 | [`BAT54VV`](https://assets.nexperia.com/documents/data-sheet/BAT54VV.pdf) | Triple Schottky Independent 30 V 200 mA | SOT666 | 1 → 6, 2 → 5, 3 → 4 |
 | [`BAS16VV`](https://assets.nexperia.com/documents/data-sheet/BAS16VV.pdf) | Triple Fast Switching Independent 100 V 200 mA | SOT666 | 1 → 6, 2 → 5, 3 → 4 |
 | [`BAV99`](https://assets.nexperia.com/documents/data-sheet/BAV99_SER.pdf) | Dual Fast Switching Series 100 V 215 mA | SOT-23 | 1 → 3, 3 → 2 |
+| [`BAS16`](https://assets.nexperia.com/documents/data-sheet/BAS16.pdf) | Fast Switching 100 V 215 mA | SOT-23 | 1 → 3 |
+| [`BAS16W`](https://assets.nexperia.com/documents/data-sheet/BAS16W.pdf) | Fast Switching 100 V 175 mA | SOT323 | 1 → 3 |
+| [`BAS16J`](https://assets.nexperia.com/documents/data-sheet/BAS16J.pdf) | Fast Switching 100 V 250 mA | SOD323F | 2 → 1 |
+| [`BAS16VY`](https://assets.nexperia.com/documents/data-sheet/BAS16VY.pdf) | Triple Fast Switching Independent 100 V 200 mA | SOT363-3 | 1 → 6, 2 → 5, 3 → 4 |
+| [`BAV99S`](https://assets.nexperia.com/documents/data-sheet/BAV99S.pdf) | Quad Fast Switching Two Series Pairs 100 V 200 mA | SOT363-3 | 1 → 6, 6 → 2, 4 → 3, 3 → 5 |
+| [`BAV199`](https://assets.nexperia.com/documents/data-sheet/BAV199.pdf) | Dual Low-Leakage Series 85 V 160 mA | SOT-23 | 1 → 3, 3 → 2 |
 | [`SS14`](https://www.vishay.com/docs/88746/ss12.pdf) | Schottky Rectifier 40 V 1 A | SMA | 2 → 1 |
 | [`SS34`](https://www.vishay.com/docs/88751/ss32.pdf) | Schottky Rectifier 40 V 3 A | SMC | 2 → 1 |
 | [`SS54`](https://www.trrsemicon.com/Content/upload/pdf/202337086/SS54.pdf?rnd=876) | Schottky Rectifier 40 V 5 A | SMC | 2 → 1 |
 
-BAT54 pin 2 is internally unconnected. Each dual has one symbol with a shared
-terminal on pin 3. For BAT54VV and BAS16VV, place units A, B and C with the
-same reference (for example D1A, D1B and D1C). They share one SOT-666
-footprint, BOM entry and SPICE instance. The three junctions are independent.
+Pin 2 is internally unconnected on BAT54, BAS16 and BAS16W. Each dual
+has one symbol with a shared terminal on pin 3. BAV199 allows 85 V repetitive
+peak reverse voltage and 75 V continuous reverse voltage. Its current limit
+is 160 mA with one junction loaded or 140 mA per junction with both loaded.
+
+BAT54VV, BAS16VV and BAS16VY have three independent units A, B and C.
+BAV99S has two independent series pairs A and B with midpoints on pins 6
+and 3 respectively. The 200 mA rating for BAS16VY and BAV99S applies with
+one junction loaded. Use the same reference for units in one package
+(for example D1A and D1B) to share one footprint, BOM entry and SPICE instance.
 For simulation, give unused junctions a defined bias to avoid floating nodes.
 
 SS14 uses the Vishay SMA footprint size, and SS34 uses Vishay's SMC size.

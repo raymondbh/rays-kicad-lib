@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SYMBOL_DIR = ROOT / "symbol"
 SPICE_DIR = ROOT / "spice"
 
-EXPECTED_SYMBOLS = 77
+EXPECTED_SYMBOLS = 83
 PROPERTY_RE = re.compile(r'\(property "([^"]+)" "([^"]*)"')
 TOP_SYMBOL_RE = re.compile(r'^\t\(symbol "([^"]+)"')
 PIN_NUMBER_RE = re.compile(r'^\s*\(number "([^"]+)"', re.MULTILINE)
@@ -32,6 +32,8 @@ DIODE_FORMATS = (
     rf"(?:Schottky )?Rectifier {VOLTAGE} {CURRENT}",
     rf"{SIGNAL_DIODE} {VOLTAGE} {CURRENT}",
     rf"(?:Dual|Triple) {SIGNAL_DIODE} {CONNECTION} {VOLTAGE} {CURRENT}",
+    rf"Dual Low-Leakage Series {VOLTAGE} {CURRENT}",
+    rf"Quad Fast Switching Two Series Pairs {VOLTAGE} {CURRENT}",
     rf"Zener {VOLTAGE} at {CURRENT} {NUMBER}m?W",
     rf"Generic [A-Z][a-z]+ LED {VOLTAGE} at {CURRENT}",
 )

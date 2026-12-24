@@ -18,6 +18,7 @@ from validate_library import symbol_blocks
 OUT = ROOT / "dist/smd-diodes"
 LIB = "rayslib-diode-smd"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
+SOT363 = "Package_TO_SOT_SMD:SOT-363_SC-70-6"
 SOT666 = "Package_TO_SOT_SMD:SOT-666"
 # Physical pin names and anode/cathode pairs in data-sheet order.
 PARTS = {
@@ -28,6 +29,12 @@ PARTS = {
     "BAT54VV": (SOT666, "A A A K K K", [(1, 6), (2, 5), (3, 4)]),
     "BAS16VV": (SOT666, "A A A K K K", [(1, 6), (2, 5), (3, 4)]),
     "BAV99": (SOT23, "A1 K2 K1/A2", [(1, 3), (3, 2)]),
+    "BAS16": (SOT23, "A NC K", [(1, 3)]),
+    "BAS16W": ("Package_TO_SOT_SMD:SOT-323_SC-70", "A NC K", [(1, 3)]),
+    "BAS16J": ("Diode_SMD:D_SOD-323F", "K A", [(2, 1)]),
+    "BAS16VY": (SOT363, "A A A K K K", [(1, 6), (2, 5), (3, 4)]),
+    "BAV99S": (SOT363, "A1 K2 K3/A4 A3 K4 K1/A2", [(1, 6), (6, 2), (4, 3), (3, 5)]),
+    "BAV199": (SOT23, "A1 K2 K1/A2", [(1, 3), (3, 2)]),
     "SS14": ("Diode_SMD:D_SMA", "K A", [(2, 1)]),
     "SS34": ("Diode_SMD:D_SMC", "K A", [(2, 1)]),
     "SS54": ("Diode_SMD:D_SMC", "K A", [(2, 1)]),
@@ -41,20 +48,24 @@ def check_symbol(name, block, footprint, pins, pairs):
     assert props["Sim.Pins"] == " ".join(f"{p}={p}" for p in pins), name
     assert props["Sim.Library"] == "${KICAD_RAYSLIB}/spice/Diodes.lib", name
     units = children(symbol, "symbol")
-    assert len(units) == (3 if len(pairs) == 3 else 1), name
+    groups = pairs if len(pairs) == 3 else [pins]
+    if name == "BAV99S":
+        groups = [(1, 6, 2), (4, 3, 5)]
+    assert len(units) == len(groups), name
     for i, unit in enumerate(units):
-        expected = pairs[i] if len(units) == 3 else pins
+        expected = groups[i]
         actual = children(unit, "pin")
         assert sorted(int(child(p, "number")[1]) for p in actual) == sorted(expected), name
         for p in actual:
             label = pins[int(child(p, "number")[1])]
             assert child(p, "name")[1] == label, name
             assert p[1] == ("no_connect" if label == "NC" else "passive"), name
+    return groups
 
 
-def export(cli, name, block, footprint, pins, partial=False):
-    path = OUT / (name + ("_unused" if partial else "") + ".kicad_sch")
-    schematic(block, name, path, only_first=partial, library=LIB)
+def export(cli, name, block, footprint, pins, placed=None):
+    path = OUT / (name + ("_unused" if placed else "") + ".kicad_sch")
+    schematic(block, name, path, only_first=bool(placed), library=LIB)
     env = dict(os.environ, KICAD_RAYSLIB=ROOT.as_posix(),
                KICAD_CONFIG_HOME=(OUT / "config").as_posix(),
                KICAD_DOCUMENTS_HOME=(OUT / "documents").as_posix())
@@ -74,20 +85,22 @@ def export(cli, name, block, footprint, pins, partial=False):
     nets = {int(p.get("pin")): net.get("name").lstrip("/") for net in root.findall("./nets/net")
             for p in net.findall("node") if p.get("ref") == "D1"}
     for p in pins:
-        if pins[p] != "NC" and (not partial or p in (1, 6)):
+        if pins[p] != "NC" and (placed is None or p in placed):
             assert nodes[p-1] == nets[p] == f"P{p}", (name, nodes, nets)
     print("PASS KiCad", path.stem, flush=True)
 
 
 def limits(name):
-    # (forward current, voltage window), reverse bias and leakage limit.
+    # (forward current, voltage window), reverse bias and leakage window.
     if name.startswith("BAT"):
         return [(1e-4, .18, .24), (.001, .24, .32), (.01, .32, .4),
-                (.03, .4, .5), (.1, .65, .8)], 25, 2e-6
+                (.03, .4, .5), (.1, .65, .8)], 25, (0, 2e-6)
     if name.startswith("SS"):
         amps = {"SS14": 1, "SS34": 3, "SS54": 5}[name]
-        return [(amps, .38, .5)], 35, 5e-4
-    return [(.001, .55, .715), (.01, .65, .855), (.05, .75, 1), (.15, .9, 1.25)], 80, 5e-7
+        return [(amps, .38, .5)], 35, (0, 5e-4)
+    if name == "BAV199":
+        return [(.001, .62, .9), (.01, .75, 1), (.05, .85, 1.1), (.15, 1, 1.25)], 75, (2e-12, 5e-12)
+    return [(.001, .55, .715), (.01, .65, .855), (.05, .75, 1), (.15, .9, 1.25)], 80, (0, 5e-7)
 
 
 def instance(name, pins, pairs, anode, cathode, node):
@@ -108,16 +121,17 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     blocks = dict(symbol_blocks(ROOT / "symbol" / (LIB + ".kicad_sym")))
-    deck = ["SMD diode regression", ".include spice/Diodes.lib", ".temp 25"]
+    # Keep numerical shunt current below the BAV199 picoamp leakage.
+    deck = ["SMD diode regression", ".include spice/Diodes.lib", ".temp 25", ".options gmin=1e-15"]
     checks, capacitance = {}, {}
     for name, (footprint, labels, pairs) in PARTS.items():
         pins = dict(enumerate(labels.split(), 1))
         block = "\n".join(blocks[name]).rstrip().removesuffix("\n)").strip()
-        check_symbol(name, block, footprint, pins, pairs)
+        groups = check_symbol(name, block, footprint, pins, pairs)
         if args.kicad_cli:
             export(args.kicad_cli, name, block, footprint, pins)
-            if len(pairs) == 3:
-                export(args.kicad_cli, name, block, footprint, pins, partial=True)
+            if len(groups) > 1:
+                export(args.kicad_cli, name, block, footprint, pins, placed=groups[0])
         forward, reverse, leakage = limits(name)
         for i, (a, k) in enumerate(pairs):
             for j, (current, low, high) in enumerate(forward):
@@ -128,7 +142,7 @@ def main():
             node = f"r{name.lower()}_{i}"
             deck.append(instance(name, pins, pairs, a, k, node))
             deck.append(f"V{node} {node} 0 -{reverse}")
-            checks[f"i(v{node})"] = 0, leakage
+            checks[f"i(v{node})"] = leakage
 
             node = f"c{name.lower()}_{i}"
             deck.append(instance(name, pins, pairs, a, k, node))
@@ -137,6 +151,8 @@ def main():
             elif name.startswith("SS"):
                 bias = -4
                 window = {"SS14": (50, 90), "SS34": (140, 220), "SS54": (200, 300)}[name]
+            elif name == "BAV199":
+                bias, window = 0, (1.9, 2.1)
             else:
                 bias, window = 0, (1, 1.5)
             deck.append(f"V{node} {node} 0 DC {bias} AC 1")
@@ -145,9 +161,13 @@ def main():
     # Drive unit A through a resistor and monitor the independently biased unit B.
     deck.append("Vstep drive 0 PULSE(-1 2 10n 1n 1n 40n 100n)")
     transient = {}
-    for label, part, window in [("sch", "BAT54VV", (.35, .46)), ("si", "BAS16VV", (.68, .82))]:
+    for label, part, window in [
+        ("sch", "BAT54VV", (.35, .46)), ("si", "BAS16VV", (.68, .82)),
+        ("vy", "BAS16VY", (.68, .82)), ("pairs", "BAV99S", (.68, .82)),
+    ]:
+        nodes = f"{label} 0 0 b{label} 0 0" if part == "BAV99S" else f"{label} b{label} 0 0 0 0"
         deck.extend([f"R{label} drive {label} 100", f"I{label} 0 b{label} 1m",
-                     f"X{label} {label} b{label} 0 0 0 0 {part}"])
+                     f"X{label} {nodes} {part}"])
         transient[label + "_on"] = (f"find v({label}) at=40n", window)
         transient[label + "_off"] = (f"find v({label}) at=90n", (-1.01, -.99))
         transient[label + "_coupling"] = (f"pp v(b{label})", (-1e-9, 1e-5))

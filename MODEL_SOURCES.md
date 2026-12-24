@@ -35,7 +35,7 @@ symbol and exercised by an ngspice smoke test or focused regression test.
 | `1N5817`, `1N5818`, `1N5819` | Used | Historical imported models; exact source not recorded |
 | `PDZ12B` | Used | Historical imported model; exact source not recorded |
 | `BAT54`, `BAT54A`, `BAT54C`, `BAT54S`, `BAT54VV` | Used | Repository-authored Schottky models based on Nexperia data sheets |
-| `BAS16VV`, `BAV99` | Used | Repository-authored silicon switching models based on Nexperia data sheets |
+| `BAS16`, `BAS16W`, `BAS16J`, `BAS16VV`, `BAS16VY`, `BAV99`, `BAV99S`, `BAV199` | Used | Repository-authored silicon switching models based on Nexperia data sheets |
 | `SS14`, `SS34`, `SS54` | Used | Repository-authored rectifier approximations for Vishay SS14/SS34 and TRR SS54 |
 | `1N4148` | Used | Generic switching model calibrated to the official Vishay data sheet |
 | `1N4742A` | Used | Generic DC model calibrated to the official Vishay data sheet; no manufacturer SPICE model is bundled |
@@ -60,7 +60,8 @@ this review; the revised descriptions do not establish a new model calibration.
 The [component catalog](docs/COMPONENTS.md#smd-signal-diodes-and-rectifiers)
 links each selected data sheet and lists the anode/cathode pin pairs.
 Each subcircuit uses physical package pin order, including the open terminal
-on BAT54. The junctions within each family share nominal parameters.
+on BAT54, BAS16 and BAS16W. BAS16 variants, BAV99 and BAV99S share nominal
+junction parameters. BAV199 uses a separate low-leakage model.
 
 The following are ngspice results at 25 °C. The models use saturation
 current, ideality factor and series resistance to approximate forward
@@ -70,11 +71,19 @@ estimates at 1 MHz.
 | Family | Forward voltage | Capacitance | Reverse leakage check |
 |---|---|---|---|
 | BAT54 variants | 0.289 V at 1 mA, 0.376 V at 10 mA, 0.690 V at 100 mA | 7.27 pF at 1 V reverse | Below 2 µA at 25 V |
-| BAS16VV and BAV99 | 0.608 V at 1 mA, 0.725 V at 10 mA, 1.019 V at 150 mA | 1.40 pF at zero bias | Below 0.5 µA at 80 V |
+| BAS16 variants, BAV99 and BAV99S | 0.608 V at 1 mA, 0.725 V at 10 mA, 1.019 V at 150 mA | 1.40 pF at zero bias | Below 0.5 µA at 80 V |
+| BAV199 | 0.682 V at 1 mA, 0.776 V at 10 mA, 1.079 V at 150 mA | 2.00 pF at zero bias | About 3.1 pA at 75 V |
 | SS14, SS34, SS54 | 0.450 V at 1, 3 and 5 A respectively | 67, 180 and 249 pF respectively at 4 V reverse | Below 0.5 mA at 35 V |
 
+The [BAV199 data sheet](https://assets.nexperia.com/documents/data-sheet/BAV199.pdf)
+gives a typical leakage of 3 pA at 75 V and 25 °C. The regression uses
+`.options gmin=1e-15` to keep numerical shunt current below 0.1 pA.
+At `gmin=1e-12` the shunt alone contributes about 75 pA at 75 V.
+The 1 µs transit time represents slower charge storage and does not predict
+the specified recovery waveform.
+
 The rectifiers scale saturation current and series resistance with rated
-current. Their capacitances are illustrative. The silicon models use a 2 ns
+current. Their capacitances are illustrative. The fast switching models use a 2 ns
 transit time to approximate stored charge. Schottky models use junction
 capacitance without minority-carrier storage. The switching test checks
 clamping, release and channel isolation. Reverse recovery time, switching

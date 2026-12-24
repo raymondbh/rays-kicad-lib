@@ -37,7 +37,7 @@ class DescriptionTests(unittest.TestCase):
 
     def test_documented_diode_arrays(self):
         guide = (ROOT / "docs/SYMBOL_CONVENTIONS.md").read_text(encoding="utf-8")
-        section = guide.split("### Dual and triple signal diodes")[1].split("###")[0]
+        section = guide.split("### Multi-diode packages")[1].split("###")[0]
         examples = re.findall(r"^\| (\w+) \| `([^`]+)` \|$", section, re.M)
         self.assertTrue(examples)
         for name, description in examples:
@@ -50,6 +50,8 @@ class DescriptionTests(unittest.TestCase):
             "Dual Schottky 30V 200mA",
             "Schottky Common Cathode 30V 200mA",
             "Triple Schottky Independent 200mA 30V",
+            "Quad Fast Switching 100V 200mA",
+            "Dual Low-Leakage 85V 160mA",
             "Zener 12V 400mW",
         ):
             with self.subTest(body=body):

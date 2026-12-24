@@ -35,11 +35,11 @@ already identifies the family. Keep those terms in `ki_keywords` for searches.
 | Adjustable shunt | Function, nominal reference to maximum cathode voltage, maximum recommended cathode current and initial tolerance: `Adjustable Shunt Regulator 2.495–36V 100mA 1%, TO-92` |
 | Potentiometer | Taper and mounting: `Linear Potentiometer, Horizontal THT` |
 
-### Dual and triple signal diodes
+### Multi-diode packages
 
-Start with `Dual` or `Triple`, then give the diode type, internal connection,
+Start with `Dual`, `Triple` or `Quad`, then give the diode type, internal connection,
 per-diode voltage and current, and package. Use `Common Anode`, `Common Cathode`,
-`Series`, or `Independent` for the connection. A single diode needs no count
+`Series`, `Independent` or `Two Series Pairs` for the connection. A single diode needs no count
 or connection label. These examples illustrate the format for new symbols.
 
 | Example | Description |
@@ -49,6 +49,8 @@ or connection label. These examples illustrate the format for new symbols.
 | BAT54S | `Dual Schottky Series 30V 200mA, SOT-23` |
 | BAT54VV | `Triple Schottky Independent 30V 200mA, SOT666` |
 | BAS16VV | `Triple Fast Switching Independent 100V 200mA, SOT666` |
+| BAV99S | `Quad Fast Switching Two Series Pairs 100V 200mA, SOT363-3` |
+| BAV199 | `Dual Low-Leakage Series 85V 160mA, SOT-23` |
 
 Use the selected data sheet's package designation. Check loading conditions
 before applying a per-diode rating to several conducting channels. For example,
