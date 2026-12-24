@@ -18,6 +18,15 @@
       },
       "versions": [
         {
+          "version": "1.5.1",
+          "status": "testing",
+          "kicad_version": "10.0",
+          "download_url": "https://github.com/raymondbh/rays-kicad-lib/releases/download/v1.5.1/rays-kicad-lib-1.5.1-pcm.zip",
+          "download_sha256": "2977d81f4740620c81a34c4307430ae09766ae378e303e086ba51b66def1725a",
+          "download_size": 57966,
+          "install_size": 392545
+        },
+        {
           "version": "1.5.0",
           "status": "testing",
           "kicad_version": "10.0",
